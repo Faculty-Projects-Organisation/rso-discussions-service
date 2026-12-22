@@ -1,0 +1,25 @@
+name: Verify .NET 10 (no deploy)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: RSODiscussionMicroServiceAPI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: RSODiscussionMicroServiceAPI/global.json
+      - run: dotnet restore RSODiscussionMicroServiceAPI.sln --locked-mode -m:1
+      - run: dotnet build RSODiscussionMicroServiceAPI.sln -c Release --no-restore -m:1
+      - run: dotnet test --project RSO.Discussion.Tests/RSO.Discussion.Tests.csproj -c Release --no-build --no-restore
+      - run: |
+          for project in RSO.Core/RSO.Core.csproj RSODiscussionMicroServiceAPI/RSODiscussionMicroServiceAPI.csproj RSO.Discussion.Tests/RSO.Discussion.Tests.csproj; do
+            dotnet package list --project "$project" --vulnerable --include-transitive --no-restore || exit $?
+          done
+      - run: dotnet publish RSODiscussionMicroServiceAPI/RSODiscussionMicroServiceAPI.csproj -c Release --no-restore -m:1

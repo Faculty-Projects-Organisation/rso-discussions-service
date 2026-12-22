@@ -27,9 +27,6 @@ options.UseNpgsql(builder.Configuration.GetConnectionString("DiscussionServicesR
 // Razor pages
 builder.Services.AddRazorPages();
 
-// Lazy cache
-builder.Services.AddLazyCache();
-
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IDiscussionRepository, DiscussionRepository>(); //In each microservice a different repository/serice is inlcuded. If more tables are needed add more repos related to the microservice.
 builder.Services.AddScoped<IDiscussionLogic, DiscussionLogic>(); //In each microservice a different repository/serice is inlcuded.*/
@@ -39,6 +36,7 @@ builder.Services.AddScoped<IDiscussionLogic, DiscussionLogic>(); //In each micro
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddCarter();
 // Add services to the container.
+builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
 builder.Services.AddEndpointsApiExplorer();
 
@@ -84,3 +82,8 @@ app.UseAuthorization();
 //    endpoints.MapRazorPages();
 //    endpoints.MapControllers();
 //});
+
+app.Run();
+
+// Public entry point enables isolated HTTP regression tests.
+public partial class Program { }

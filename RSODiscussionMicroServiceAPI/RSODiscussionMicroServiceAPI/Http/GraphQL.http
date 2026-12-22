@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:5000
+
+### Existing hello field (no database required)
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{"query":"{ hello }"}
+
+### Invalid field regression example
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{"query":"{ unknownField }"}
