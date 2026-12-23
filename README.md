@@ -6,7 +6,7 @@ A microservice dedicated to handling discussion CRUD operations for the advertis
 
 ## .NET 10 migration PoC
 
-Use the SDK in `RSODiscussionMicroServiceAPI/global.json`. All active projects now target .NET 10 LTS, with centrally managed NuGet versions and committed lockfiles. The original source already had a Core/API split, so it remains intact:
+Use the stable .NET SDK 10.0.116 or a later .NET 10 feature band (including 10.0.405), as defined in `RSODiscussionMicroServiceAPI/global.json`. Locked restore, Release build and all ten isolated tests passed on Windows with SDK 10.0.116/runtime 10.0.16; direct/transitive NuGet audit found no vulnerable packages in the three solution projects. All active projects now target .NET 10 LTS, with centrally managed NuGet versions and committed lockfiles. The original source already had a Core/API split, so it remains intact:
 
 ```text
 RSODiscussionMicroServiceAPI/
